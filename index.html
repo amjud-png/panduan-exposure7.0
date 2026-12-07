@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Peserta – Exposure 7.0 | Pesantren Baitul Qur'an Sragen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f0f9ff;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .ocean-gradient {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 55%, #0c4a6e 100%);
+    }
+    .wave-bg {
+      background-image: radial-gradient(#bae6fd 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .logo-blend {
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.25));
+    }
+
+    /* Animasi Kapal Berlayar */
+    @keyframes sailShip {
+      0% {
+        transform: translateX(-140px) translateY(0px) rotate(-2deg);
+      }
+      25% {
+        transform: translateX(25vw) translateY(-7px) rotate(2deg);
+      }
+      50% {
+        transform: translateX(52vw) translateY(0px) rotate(-2deg);
+      }
+      75% {
+        transform: translateX(80vw) translateY(-7px) rotate(2deg);
+      }
+      100% {
+        transform: translateX(110vw) translateY(0px) rotate(-2deg);
+      }
+    }
+
+    /* Animasi Ikan Berenang Kanan */
+    @keyframes swimRight {
+      0% {
+        transform: translateX(-100px) translateY(0px);
+      }
+      25% {
+        transform: translateX(25vw) translateY(-10px);
+      }
+      50% {
+        transform: translateX(50vw) translateY(4px);
+      }
+      75% {
+        transform: translateX(75vw) translateY(-8px);
+      }
+      100% {
+        transform: translateX(108vw) translateY(0px);
+      }
+    }
+
+    /* Animasi Ikan Berenang Kiri */
+    @keyframes swimLeft {
+      0% {
+        transform: translateX(108vw) scaleX(-1) translateY(0px);
+      }
+      30% {
+        transform: translateX(72vw) scaleX(-1) translateY(9px);
+      }
+      65% {
+        transform: translateX(35vw) scaleX(-1) translateY(-7px);
+      }
+      100% {
+        transform: translateX(-100px) scaleX(-1) translateY(0px);
+      }
+    }
+
+    /* Animasi Gelembung Air */
+    @keyframes bubbleRise {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.7;
+      }
+      80% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-220px) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Animasi Ombak Bergelombang */
+    @keyframes waveFlow {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .ship-anim {
+      animation: sailShip 26s linear infinite;
+    }
+    .fish-1 {
+      animation: swimRight 18s ease-in-out infinite;
+    }
+    .fish-2 {
+      animation: swimLeft 22s ease-in-out infinite;
+      animation-delay: 4s;
+    }
+    .fish-3 {
+      animation: swimRight 24s ease-in-out infinite;
+      animation-delay: 9s;
+    }
+    .fish-4 {
+      animation: swimLeft 19s ease-in-out infinite;
+      animation-delay: 12s;
+    }
+    .bubble {
+      animation: bubbleRise 7s ease-in infinite;
+    }
+    .wave-strip {
+      width: 200%;
+      animation: waveFlow 10s linear infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-sky-900">
+
+  <!-- Tombol Kontrol Suara Laut & Ombak Mengambang -->
+  <div class="fixed bottom-5 right-5 z-50 flex items-center gap-2">
+    <button id="audioToggleBtn" onclick="toggleOceanAudio()"
+            class="bg-sky-900/95 hover:bg-sky-800 text-white border border-sky-400/40 backdrop-blur-md px-4 py-3 rounded-full shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-bold transition transform hover:scale-105 active:scale-95 cursor-pointer">
+      <span id="audioIcon" class="text-lg">🔇</span>
+      <span id="audioLabel">Nyalakan Suara Laut 🌊</span>
+    </button>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 font-extrabold text-sky-900 text-lg tracking-tight">
+        <span class="text-2xl">⚓</span>
+        <span>EXPOSURE <span class="text-sky-600">7.0</span></span>
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="#alur" class="hover:text-sky-600 transition">Alur Wajib</a>
+        <a href="#twibbon" class="hover:text-sky-600 transition">Twibbon</a>
+        <a href="#kampus" class="hover:text-sky-600 transition">Booth Kampus</a>
+        <a href="#cp" class="hover:text-sky-600 transition">Kontak CP</a>
+      </div>
+      <a href="https://forms.gle/96zEoTRyjp9Nfec89" target="_blank" rel="noopener noreferrer" onclick="playClickSplash()"
+         class="bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-md shadow-sky-600/20 transition transform active:scale-95">
+        Isi Form Sekarang 🚀
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Section dengan Animasi Kapal, Ikan, Gelembung & Ombak -->
+  <header class="ocean-gradient text-white relative overflow-hidden">
+    
+    <!-- Layer Animasi Bawah Laut (Ikan & Gelembung) -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden select-none">
+      <!-- Gelembung Air -->
+      <div class="bubble absolute bottom-12 left-[12%] w-3 h-3 rounded-full bg-white/30 border border-white/50" style="animation-delay: 0s;"></div>
+      <div class="bubble absolute bottom-16 left-[28%] w-2 h-2 rounded-full bg-sky-200/40" style="animation-delay: 2.2s;"></div>
+      <div class="bubble absolute bottom-10 left-[54%] w-4 h-4 rounded-full bg-white/20 border border-white/40" style="animation-delay: 1.4s;"></div>
+      <div class="bubble absolute bottom-14 left-[76%] w-2.5 h-2.5 rounded-full bg-sky-100/40" style="animation-delay: 3.5s;"></div>
+      <div class="bubble absolute bottom-12 left-[88%] w-3 h-3 rounded-full bg-white/25" style="animation-delay: 4.8s;"></div>
+
+      <!-- Ikan Berenang -->
+      <div class="fish-1 absolute top-[22%] left-0 text-2xl sm:text-3xl opacity-80">🐠</div>
+      <div class="fish-2 absolute top-[45%] left-0 text-xl sm:text-2xl opacity-75">🐟</div>
+      <div class="fish-3 absolute top-[65%] left-0 text-2xl sm:text-3xl opacity-70">🐬</div>
+      <div class="fish-4 absolute top-[32%] left-0 text-lg sm:text-xl opacity-65">🐡</div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 pt-12 pb-28 md:pt-16 md:pb-32 text-center relative z-10">
+      <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-6">
+        <span>🕌 Pesantren Baitul Qur'an Sragen</span>
+        <span>•</span>
+        <span>📅 25 – 26 Januari 2027</span>
+      </div>
+
+      <!-- Logo EXPO -->
+      <div class="flex justify-center mb-6">
+        <div class="bg-slate-950/80 p-4 rounded-3xl border border-white/15 shadow-2xl inline-block">
+          <img src="EXPO.png" alt="Logo Exposure 7.0" class="h-32 sm:h-40 md:h-44 w-auto object-contain mx-auto logo-blend"
+               onerror="this.style.display='none'">
+        </div>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+        Panduan Resmi Peserta <br class="hidden sm:inline" />
+        <span class="text-sky-200">Exposure 7.0</span> 🌊🧭
+      </h1>
+      <p class="max-w-2xl mx-auto text-sky-100 text-sm sm:text-base md:text-lg leading-relaxed mb-8">
+        Assalamu'alaikum warahmatullahi wabarakatuh, para pejuang masa depan! Siap berlayar dari dunia pesantren menuju samudra perkuliahan? Simak panduan lengkap persiapan Talkshow, FGD, dan Booth Kampus di halaman ini.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+        <a href="https://forms.gle/96zEoTRyjp9Nfec89" target="_blank" rel="noopener noreferrer" onclick="playClickSplash()"
+           class="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-7 py-3.5 rounded-2xl shadow-lg shadow-amber-500/30 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+          <span>📝 Isi Pendataan & Survei</span>
+        </a>
+        <a href="#alur" onclick="playClickSplash()"
+           class="w-full sm:w-auto bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold px-7 py-3.5 rounded-2xl transition flex items-center justify-center gap-2">
+          <span>🧭 Lihat Alur Persiapan</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Kapal Berlayar di Atas Permukaan Ombak -->
+    <div class="absolute bottom-7 sm:bottom-11 left-0 w-full pointer-events-none z-10">
+      <div class="ship-anim inline-block">
+        <!-- SVG Kapal Layar Nusantara/Eksplorasi -->
+        <svg width="78" height="64" viewBox="0 0 80 65" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-lg">
+          <!-- Tiang Layar -->
+          <rect x="37" y="6" width="4" height="40" rx="2" fill="#FDE68A"/>
+          <!-- Bendera Kecil -->
+          <path d="M41 7L54 11L41 15V7Z" fill="#F59E0B"/>
+          <!-- Layar Utama -->
+          <path d="M36 12C22 18 16 30 16 42H36V12Z" fill="#FFFFFF"/>
+          <path d="M42 15C53 20 58 31 58 42H42V15Z" fill="#E0F2FE"/>
+          <!-- Lambung Kapal -->
+          <path d="M8 44H70L61 57H17L8 44Z" fill="#92400E"/>
+          <path d="M11 47H67L64 51H14L11 47Z" fill="#FBBF24"/>
+          <!-- Jendela Kapal -->
+          <circle cx="26" cy="53" r="2" fill="#FEF3C7"/>
+          <circle cx="39" cy="53" r="2" fill="#FEF3C7"/>
+          <circle cx="52" cy="53" r="2" fill="#FEF3C7"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Wave Divider Animasi Mengalir -->
+    <div class="absolute bottom-0 left-0 right-0 leading-none overflow-hidden z-20">
+      <div class="wave-strip flex">
+        <svg viewBox="0 0 1440 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-1/2 h-10 sm:h-16">
+          <path d="M0 45C240 95 480 -5 720 45C960 95 1200 -5 1440 45V90H0V45Z" fill="#f0f9ff"/>
+        </svg>
+        <svg viewBox="0 0 1440 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-1/2 h-10 sm:h-16">
+          <path d="M0 45C240 95 480 -5 720 45C960 95 1200 -5 1440 45V90H0V45Z" fill="#f0f9ff"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 space-y-16 wave-bg relative">
+
+    <!-- Dekorasi Ikan Kecil Melintas di Area Konten -->
+    <div class="pointer-events-none overflow-hidden h-8 -mb-10 select-none">
+      <div class="fish-1 text-xl opacity-45">🐟 • • ◦</div>
+    </div>
+
+    <!-- Section 1: Info Singkat Waktu & Tempat -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-sky-100 flex items-start gap-4">
+        <div class="bg-sky-100 text-sky-700 p-3 rounded-xl text-2xl">📅</div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-sky-600">Tanggal Pelaksanaan</p>
+          <h3 class="font-extrabold text-slate-900 text-lg mt-0.5">25 – 26 Januari 2027</h3>
+          <p class="text-xs text-slate-500 mt-1">Rangkaian Talkshow, FGD & Booth Univ</p>
+        </div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-sky-100 flex items-start gap-4">
+        <div class="bg-teal-100 text-teal-700 p-3 rounded-xl text-2xl">🕌</div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-teal-600">Lokasi Kegiatan</p>
+          <h3 class="font-extrabold text-slate-900 text-lg mt-0.5">Pesantren Baitul Qur'an</h3>
+          <p class="text-xs text-slate-500 mt-1">Sragen, Jawa Tengah</p>
+        </div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-sky-100 flex items-start gap-4">
+        <div class="bg-amber-100 text-amber-700 p-3 rounded-xl text-2xl">🎓</div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-amber-600">Target Peserta</p>
+          <h3 class="font-extrabold text-slate-900 text-lg mt-0.5">Santri Kelas 10, 11 & 12</h3>
+          <p class="text-xs text-slate-500 mt-1">Ikhwan & Akhwat (Terpisah)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Alur Wajib Peserta -->
+    <section id="alur" class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-sky-600 bg-sky-100 px-3 py-1 rounded-full">Step-by-Step</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">4 Langkah Persiapan Peserta</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2">Selesaikan seluruh tahapan di bawah ini sebelum hari pelaksanaan agar kamu terdaftar di sesi Talkshow & FGD.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Step 1 -->
+        <div class="bg-white p-6 rounded-3xl border border-sky-100 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-full bg-sky-600 text-white font-extrabold flex items-center justify-center text-sm">1</span>
+            <h3 class="font-extrabold text-lg text-slate-900">Follow Akun Instagram Resmi</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Wajib mengikuti kedua akun Instagram resmi berikut dan mengambil <strong>screenshot bukti follow</strong> untuk diunggah di formulir pendataan:
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://www.instagram.com/ikabeqisragenofficial/" target="_blank" rel="noopener noreferrer" onclick="playClickSplash()"
+               class="inline-flex items-center gap-1.5 bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 font-bold text-xs px-3.5 py-2 rounded-xl transition">
+              📸 @ikabeqisragenofficial
+            </a>
+            <a href="https://www.instagram.com/exposure.fstbq/" target="_blank" rel="noopener noreferrer" onclick="playClickSplash()"
+               class="inline-flex items-center gap-1.5 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-bold text-xs px-3.5 py-2 rounded-xl transition">
+              🌊 @exposure.fstbq
+            </a>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-white p-6 rounded-3xl border border-sky-100 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-full bg-sky-600 text-white font-extrabold flex items-center justify-center text-sm">2</span>
+            <h3 class="font-extrabold text-lg text-slate-900">Upload Twibbon Exposure 7.0</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Pasang twibbon resmi menggunakan foto sopan/avatar/siluet, unggah ke Instagram/Story dengan caption resmi di bawah, lalu <strong>screenshot buktinya</strong>.
+          </p>
+          <a href="#twibbon" onclick="playClickSplash()"
+             class="inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs px-3.5 py-2 rounded-xl transition">
+            📋 Salin Caption Twibbon di Bawah ↓
+          </a>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-white p-6 rounded-3xl border border-sky-100 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-full bg-sky-600 text-white font-extrabold flex items-center justify-center text-sm">3</span>
+            <h3 class="font-extrabold text-lg text-slate-900">Isi Google Form Sesuai Kelas</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-3">
+            Isi identitas, nomor WA aktif, upload bukti follow & twibbon, lalu form akan otomatis bercabang sesuai jenjang kelasmu:
+          </p>
+          <ul class="text-xs text-slate-600 space-y-1.5 mb-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <li>• <strong>Kelas 10 & 11:</strong> Mengisi <em>Survei Talkshow Exposure 7.0</em></li>
+            <li>• <strong>Kelas 12:</strong> Mengisi <em>Pendataan Minat & Aspirasi FGD</em></li>
+          </ul>
+          <a href="https://forms.gle/96zEoTRyjp9Nfec89" target="_blank" rel="noopener noreferrer" onclick="playClickSplash()"
+             class="inline-flex items-center gap-1.5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition">
+            🔗 Buka Google Form Peserta →
+          </a>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="bg-white p-6 rounded-3xl border border-sky-100 shadow-sm hover:shadow-md transition">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-full bg-sky-600 text-white font-extrabold flex items-center justify-center text-sm">4</span>
+            <h3 class="font-extrabold text-lg text-slate-900">Konfirmasi & Pembagian Kelompok</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Setelah form terkirim, kakak-kakak panitia akan menghubungi nomor WhatsApp yang kamu daftarkan untuk konfirmasi minat fakultas dan pembagian kelompok FGD (khusus kelas 12) serta info teknis hari-H. Pastikan nomor WA aktif! 📲
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Caption Twibbon Siap Salin -->
+    <section id="twibbon" class="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-teal-600">Siap Pakai</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Caption Resmi Twibbon Exposure 7.0 🐚</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Klik tombol salin, lalu ganti bagian <strong>[Nama Lengkap]</strong> dan <strong>[Asal kelas]</strong> sebelum diposting.</p>
+        </div>
+        <button onclick="copyCaption()" id="copyBtn"
+                class="bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm px-5 py-3 rounded-2xl shadow-md shadow-sky-600/20 transition flex items-center justify-center gap-2 shrink-0 cursor-pointer">
+          <span id="copyIcon">📋</span>
+          <span id="copyText">Salin Caption</span>
+        </button>
+      </div>
+
+      <div class="bg-slate-900 text-sky-50 p-5 rounded-2xl text-xs sm:text-sm leading-relaxed font-mono whitespace-pre-line border border-slate-800" id="twibbonCaption">🐚 𓇼 HOLA, FUTURE EXPLORERS! 🌊
+Hey there, ocean adventurers! I'm [Nama Lengkap], coming all the way from [Asal kelas]. 🐬✨
+Ready to set sail, explore new horizons, and dive into a sea of endless possibilities? I'm excited to be part of this journey, meet new people, and discover more about the amazing world of campus life!
+🌊 Yuk, berlayar bersama, bertukar cerita, dan temukan berbagai peluang baru dalam perjalanan menuju masa depan!
+Let's sail, explore, and make waves together! ⚓💙
+#ExposureKampus
+#Eposure7.0
+#Fastabiq</div>
+    </section>
+
+    <!-- Dekorasi Ikan Melintas -->
+    <div class="pointer-events-none overflow-hidden h-8 -my-8 select-none">
+      <div class="fish-2 text-xl opacity-45">🐠 • ◦</div>
+    </div>
+
+    <!-- Section 4: Daftar Booth Universitas -->
+    <section id="kampus" class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-sky-600 bg-sky-100 px-3 py-1 rounded-full">26 Perguruan Tinggi</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">Daftar Booth Universitas Hadir 🏛️</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2">Siapkan pertanyaan terbaikmu untuk dikupas langsung bareng kakak alumni dari berbagai kampus negeri, swasta, dan politeknik!</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Jabodetabek -->
+        <div class="bg-white rounded-3xl p-6 border border-sky-100 shadow-sm">
+          <div class="flex items-center gap-2.5 pb-3 mb-4 border-b border-sky-50">
+            <span class="text-2xl">🏙️</span>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg">Regional Jabodetabek</h3>
+              <p class="text-xs text-slate-500">6 Perguruan Tinggi</p>
+            </div>
+          </div>
+          <ul class="space-y-2.5 text-sm font-semibold text-slate-700">
+            <li class="flex items-center gap-2 bg-sky-50/70 px-3.5 py-2 rounded-xl"><span class="text-sky-600 font-extrabold">01</span> Universitas Indonesia (UI)</li>
+            <li class="flex items-center gap-2 bg-sky-50/70 px-3.5 py-2 rounded-xl"><span class="text-sky-600 font-extrabold">02</span> Institut Teknologi Bandung (ITB)</li>
+            <li class="flex items-center gap-2 bg-sky-50/70 px-3.5 py-2 rounded-xl"><span class="text-sky-600 font-extrabold">03</span> UPN Veteran Jakarta (UPNVJ)</li>
+            <li class="flex items-center gap-2 bg-sky-50/70 px-3.5 py-2 rounded-xl"><span class="text-sky-600 font-extrabold">04</span> UIN Syarif Hidayatullah Jakarta</li>
+            <li class="flex items-center gap-2 bg-sky-50/70 px-3.5 py-2 rounded-xl"><span class="text-sky-600 font-extrabold">05</span> Universitas Padjadjaran (UNPAD)</li>
+            <li class="flex items-center gap-2 bg-sky-50/70 px-3.5 py-2 rounded-xl"><span class="text-sky-600 font-extrabold">06</span> IPB University (IPB)</li>
+          </ul>
+        </div>
+
+        <!-- Jawa Tengah & DIY -->
+        <div class="bg-white rounded-3xl p-6 border border-sky-100 shadow-sm">
+          <div class="flex items-center gap-2.5 pb-3 mb-4 border-b border-sky-50">
+            <span class="text-2xl">🏛️</span>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg">Regional Jateng & DIY</h3>
+              <p class="text-xs text-slate-500">11 Perguruan Tinggi</p>
+            </div>
+          </div>
+          <ul class="space-y-2 text-sm font-semibold text-slate-700">
+            <li class="flex items-center gap-2 bg-teal-50/70 px-3.5 py-2 rounded-xl"><span class="text-teal-600 font-extrabold">01</span> Universitas Gadjah Mada (UGM)</li>
+            <li class="flex items-center gap-2 bg-teal-50/70 px-3.5 py-2 rounded-xl"><span class="text-teal-600 font-extrabold">02</span> Universitas Negeri Yogyakarta (UNY)</li>
+            <li class="flex items-center gap-2 bg-teal-50/70 px-3.5 py-2 rounded-xl"><span class="text-teal-600 font-extrabold">03</span> Universitas Islam Indonesia (UII)</li>
+            <li class="flex items-center gap-2 bg-teal-50/70 px-3.5 py-2 rounded-xl"><span class="text-teal-600 font-extrabold">04</span> Universitas Sebelas Maret (UNS)</li>
+            <li class="flex items-center gap-2 bg-teal-50/70 px-3.5 py-2 rounded-xl"><span class="text-teal-600 font-extrabold">05</span> UPN Veteran Yogyakarta (UPNVY)</li>
+            <li class="flex items-center gap-2 bg-teal-50/70 px-3.5 py-2 rounded-xl"><span class="text-teal-600 font-extrabold">06</span> Univ. Muhammadiyah Surakarta (UMS)</li>
+            <li class="flex items-center gap-2 bg-teal-50/70 px-3.5 py-2 rounded-xl"><span class="text-teal-600 font-extrabold">07</span> Poltekkes Kemenkes</li>
+            <li class="flex items-center gap-2 bg-teal-50/70 px-3.5 py-2 rounded-xl"><span class="text-teal-600 font-extrabold">08</span> Universitas Negeri Semarang (UNNES)</li>
+            <li class="flex items-center gap-2 bg-teal-50/70 px-3.5 py-2 rounded-xl"><span class="text-teal-600 font-extrabold">09</span> Universitas Diponegoro (UNDIP)</li>
+            <li class="flex items-center gap-2 bg-teal-50/70 px-3.5 py-2 rounded-xl"><span class="text-teal-600 font-extrabold">10</span> UIN (Raden Mas Said / Walisongo / Sunan Kalijaga)</li>
+            <li class="flex items-center gap-2 bg-teal-50/70 px-3.5 py-2 rounded-xl"><span class="text-teal-600 font-extrabold">11</span> Univ. Muhammadiyah Yogyakarta (UMY)</li>
+          </ul>
+        </div>
+
+        <!-- Jawa Timur -->
+        <div class="bg-white rounded-3xl p-6 border border-sky-100 shadow-sm">
+          <div class="flex items-center gap-2.5 pb-3 mb-4 border-b border-sky-50">
+            <span class="text-2xl">⛰️</span>
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-lg">Regional Jawa Timur</h3>
+              <p class="text-xs text-slate-500">9 Perguruan Tinggi</p>
+            </div>
+          </div>
+          <ul class="space-y-2 text-sm font-semibold text-slate-700">
+            <li class="flex items-center gap-2 bg-amber-50/70 px-3.5 py-2 rounded-xl"><span class="text-amber-600 font-extrabold">01</span> Universitas Airlangga (UNAIR)</li>
+            <li class="flex items-center gap-2 bg-amber-50/70 px-3.5 py-2 rounded-xl"><span class="text-amber-600 font-extrabold">02</span> Universitas Brawijaya (UB)</li>
+            <li class="flex items-center gap-2 bg-amber-50/70 px-3.5 py-2 rounded-xl"><span class="text-amber-600 font-extrabold">03</span> UIN Maulana Malik Ibrahim / Sunan Ampel</li>
+            <li class="flex items-center gap-2 bg-amber-50/70 px-3.5 py-2 rounded-xl"><span class="text-amber-600 font-extrabold">04</span> Politeknik Negeri Malang (POLINEMA)</li>
+            <li class="flex items-center gap-2 bg-amber-50/70 px-3.5 py-2 rounded-xl"><span class="text-amber-600 font-extrabold">05</span> UPN Veteran Jawa Timur (UPNVJT)</li>
+            <li class="flex items-center gap-2 bg-amber-50/70 px-3.5 py-2 rounded-xl"><span class="text-amber-600 font-extrabold">06</span> Institut Teknologi Sepuluh Nopember (ITS)</li>
+            <li class="flex items-center gap-2 bg-amber-50/70 px-3.5 py-2 rounded-xl"><span class="text-amber-600 font-extrabold">07</span> Universitas Jember (UNEJ)</li>
+            <li class="flex items-center gap-2 bg-amber-50/70 px-3.5 py-2 rounded-xl"><span class="text-amber-600 font-extrabold">08</span> Universitas Negeri Surabaya (UNESA)</li>
+            <li class="flex items-center gap-2 bg-amber-50/70 px-3.5 py-2 rounded-xl"><span class="text-amber-600 font-extrabold">09</span> Universitas Kadiri (UNIK)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Contact Person (CP) -->
+    <section id="cp" class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-sky-600 bg-sky-100 px-3 py-1 rounded-full">Pusat Bantuan</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">Ada Kendala? Hubungi Kakak Panitia 📞</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2">Silakan klik tombol di bawah untuk langsung terhubung ke WhatsApp sesuai kategori peserta (Ikhwan / Akhwat).</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- CP Talkshow -->
+        <div class="bg-white rounded-3xl p-6 border border-sky-100 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="bg-sky-100 text-sky-700 p-3 rounded-2xl text-2xl">🎤</div>
+            <div>
+              <h3 class="font-extrabold text-lg text-slate-900">CP Divisi Talkshow</h3>
+              <p class="text-xs text-slate-500">Khusus Peserta Kelas 10 & Kelas 11</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <a href="https://wa.me/6282125134071?text=Assalamu'alaikum%20Kak%20Haryoso,%20izin%20bertanya%20terkait%20Talkshow%20Exposure%207.0" target="_blank" rel="noopener noreferrer" onclick="playClickSplash()"
+               class="flex items-center justify-between bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 p-3.5 rounded-2xl transition">
+              <div>
+                <span class="text-xs font-bold text-emerald-700 uppercase">CP Ikhwan</span>
+                <p class="font-extrabold text-slate-900">Kak Haryoso</p>
+                <p class="text-xs text-slate-600">0821-2513-4071</p>
+              </div>
+              <span class="bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">Chat WA 💬</span>
+            </a>
+
+            <a href="https://wa.me/6285173290173?text=Assalamu'alaikum%20Kak%20Ichak,%20izin%20bertanya%20terkait%20Talkshow%20Exposure%207.0" target="_blank" rel="noopener noreferrer" onclick="playClickSplash()"
+               class="flex items-center justify-between bg-pink-50 hover:bg-pink-100 border border-pink-200 p-3.5 rounded-2xl transition">
+              <div>
+                <span class="text-xs font-bold text-pink-700 uppercase">CP Akhwat</span>
+                <p class="font-extrabold text-slate-900">Kak Ichak</p>
+                <p class="text-xs text-slate-600">0851-7329-0173</p>
+              </div>
+              <span class="bg-pink-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">Chat WA 💬</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- CP FGD -->
+        <div class="bg-white rounded-3xl p-6 border border-sky-100 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="bg-amber-100 text-amber-700 p-3 rounded-2xl text-2xl">🧭</div>
+            <div>
+              <h3 class="font-extrabold text-lg text-slate-900">CP Divisi FGD</h3>
+              <p class="text-xs text-slate-500">Khusus Peserta Kelas 12</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <a href="https://wa.me/6281249700064?text=Assalamu'alaikum%20Kak%20Amjad,%20izin%20bertanya%20terkait%20FGD%20Exposure%207.0" target="_blank" rel="noopener noreferrer" onclick="playClickSplash()"
+               class="flex items-center justify-between bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 p-3.5 rounded-2xl transition">
+              <div>
+                <span class="text-xs font-bold text-emerald-700 uppercase">CP Ikhwan</span>
+                <p class="font-extrabold text-slate-900">Kak Amjad</p>
+                <p class="text-xs text-slate-600">0812-4970-0064</p>
+              </div>
+              <span class="bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">Chat WA 💬</span>
+            </a>
+
+            <a href="https://wa.me/6281229416530?text=Assalamu'alaikum%20Kak%20Aul,%20izin%20bertanya%20terkait%20FGD%20Exposure%207.0" target="_blank" rel="noopener noreferrer" onclick="playClickSplash()"
+               class="flex items-center justify-between bg-pink-50 hover:bg-pink-100 border border-pink-200 p-3.5 rounded-2xl transition">
+              <div>
+                <span class="text-xs font-bold text-pink-700 uppercase">CP Akhwat</span>
+                <p class="font-extrabold text-slate-900">Kak Aul</p>
+                <p class="text-xs text-slate-600">0812-2941-6530</p>
+              </div>
+              <span class="bg-pink-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">Chat WA 💬</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 py-10 mt-12 border-t border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 text-center space-y-3">
+      <p class="text-white font-extrabold text-lg">⚓ EXPOSURE 7.0 – IKABEQI SRAGEN</p>
+      <p class="text-xs sm:text-sm max-w-md mx-auto">
+        Diselenggarakan oleh Ikatan Alumni Baitul Qur'an Sragen • 25 – 26 Januari 2027 di Pesantren Baitul Qur'an Sragen.
+      </p>
+      <div class="flex justify-center gap-4 pt-2 text-xs font-semibold text-sky-400">
+        <a href="https://www.instagram.com/ikabeqisragenofficial/" target="_blank" class="hover:underline">@ikabeqisragenofficial</a>
+        <span>•</span>
+        <a href="https://www.instagram.com/exposure.fstbq/" target="_blank" class="hover:underline">@exposure.fstbq</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Copy Caption & Web Audio Generator Suara Ombak + Cipratan Air -->
+  <script>
+    function copyCaption() {
+      playClickSplash();
+      const text = document.getElementById('twibbonCaption').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyBtn');
+        const icon = document.getElementById('copyIcon');
+        const label = document.getElementById('copyText');
+        btn.classList.remove('bg-sky-600', 'hover:bg-sky-700');
+        btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+        icon.innerText = '✅';
+        label.innerText = 'Caption Tersalin!';
+        setTimeout(() => {
+          btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+          btn.classList.add('bg-sky-600', 'hover:bg-sky-700');
+          icon.innerText = '📋';
+          label.innerText = 'Salin Caption';
+        }, 2500);
+      });
+    }
+
+    // Web Audio API: Sintesis Suara Ombak Laut Real-Time (Tanpa perlu file MP3 eksternal)
+    let audioCtx = null;
+    let isPlaying = false;
+    let oceanGain = null;
+    let lfoNode = null;
+
+    function initOceanAudio() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+
+      // Buat buffer pink/brown noise untuk suara deburan air laut
+      const bufferSize = 4 * audioCtx.sampleRate;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        output[i] = (lastOut + (0.02 * white)) / 1.02;
+        lastOut = output[i];
+        output[i] *= 2.8;
+      }
+
+      const whiteNoise = audioCtx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+      whiteNoise.loop = true;
+
+      // Filter lowpass agar terdengar seperti deburan ombak lembut
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 380;
+
+      // Modulasi naik-turun volume otomatis seperti ombak pasang surut
+      oceanGain = audioCtx.createGain();
+      oceanGain.gain.value = 0.14;
+
+      lfoNode = audioCtx.createOscillator();
+      lfoNode.type = 'sine';
+      lfoNode.frequency.value = 0.14; // 1 siklus ombak tiap ~7 detik
+
+      const lfoGain = audioCtx.createGain();
+      lfoGain.gain.value = 0.09;
+
+      lfoNode.connect(lfoGain);
+      lfoGain.connect(oceanGain.gain);
+
+      whiteNoise.connect(filter);
+      filter.connect(oceanGain);
+      oceanGain.connect(audioCtx.destination);
+
+      whiteNoise.start(0);
+      lfoNode.start(0);
+    }
+
+    function toggleOceanAudio() {
+      const btn = document.getElementById('audioToggleBtn');
+      const icon = document.getElementById('audioIcon');
+      const label = document.getElementById('audioLabel');
+
+      if (!audioCtx) {
+        initOceanAudio();
+      }
+
+      if (!isPlaying) {
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        oceanGain.gain.setTargetAtTime(0.16, audioCtx.currentTime, 0.4);
+        isPlaying = true;
+        icon.innerText = '🔊';
+        label.innerText = 'Suara Ombak Aktif';
+        btn.classList.remove('bg-sky-900/95');
+        btn.classList.add('bg-teal-700');
+        playClickSplash();
+      } else {
+        oceanGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.3);
+        isPlaying = false;
+        icon.innerText = '🔇';
+        label.innerText = 'Nyalakan Suara Laut 🌊';
+        btn.classList.remove('bg-teal-700');
+        btn.classList.add('bg-sky-900/95');
+      }
+    }
+
+    // Efek suara gelembung/cipratan air ringan saat tombol diklik
+    function playClickSplash() {
+      if (!isPlaying || !audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      const now = audioCtx.currentTime;
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    }
+  </script>
+</body>
+</html>
